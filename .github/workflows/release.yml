@@ -1,0 +1,53 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+      ABIS: "arm64-v8a armeabi-v7a x86 x86_64"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install NDK
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.0.13004108"
+      - uses: jwlawson/actions-setup-cmake@0d6a7d60b009d01c9e7523be22153ff8f19460d3 # v2.2.0
+        with:
+          cmake-version: "3.31.6"
+      - name: Build NCNN
+        run: |
+          export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.0.13004108
+          export ANDROID_SDK_ROOT=$ANDROID_HOME NCNN_CMAKE=$(which cmake)
+          bash scripts/build_ncnn_android.sh
+      - name: Unit tests
+        run: bash gradlew :app:testDebugUnitTest
+      - name: Build test APKs
+        run: bash gradlew :app:assembleDebug -PenableAbiSplits=true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apks
+          path: app/build/outputs/apk/debug/*.apk
+      - name: Publish pre-release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -m1 'versionName' app/build.gradle | sed 's/[^"]*"\([^"]*\)".*/\1/')
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists"; exit 0
+          fi
+          gh release create "v$VERSION" app/build/outputs/apk/debug/*.apk \
+            --target "$GITHUB_SHA" --prerelease --title "PaperSnap v$VERSION (test build)" \
+            --notes "Debug-signed test build. Not tested on a device. For most phones, download the arm64-v8a APK."
