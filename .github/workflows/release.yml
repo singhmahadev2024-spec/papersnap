@@ -2,7 +2,7 @@ name: Build and release
 
 on:
   push:
-    branches: [main, android-17]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
