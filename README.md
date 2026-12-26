@@ -17,7 +17,7 @@ git submodule update --init
 
 ## Before publishing
 
-- Replace `[your-contact-email]` (search the project).
+- Add the signing secrets to the repository (see `.github/workflows/release.yml`).
 - Write your own store listing and screenshots.
 
 ## License

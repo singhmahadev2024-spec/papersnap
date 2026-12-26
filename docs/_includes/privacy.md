@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*PaperSnap for Android. Effective 2026-12-23. The app shows this text
+*PaperSnap for Android. Effective 2026-12-26. The app shows this text
 under Options → App → Privacy policy.*
 
 ## Who is responsible
@@ -8,7 +8,7 @@ under Options → App → Privacy policy.*
 PaperSnap is free software published by i3 mitrakosh.
 It is based on MakeACopy by Christian Kierdorf. The source code is at
 <https://github.com/singhmahadev2024-spec/papersnap>. Questions about this policy go
-to <[your-contact-email]> or to the project's issue tracker at
+to <i3mitrakosh@gmail.com> or to the project's issue tracker at
 <https://github.com/singhmahadev2024-spec/papersnap/issues>.
 
 ## The short version

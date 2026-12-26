@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Installs the x86_64 test APK, opens the app and fails if it crashes.
+# Installs the x86_64 release APK, opens the app and fails if it crashes.
 set -euo pipefail
 pkg=com.i3mitrakosh.papersnap
 mkdir -p smoke
-adb install -g apks/app-x86_64-debug.apk
+adb install -g apks/app-x86_64-release.apk
 adb logcat -c
 adb shell am start -W -n "$pkg/.MainActivity"
 sleep 20
