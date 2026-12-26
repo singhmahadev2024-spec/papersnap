@@ -41,7 +41,9 @@ def start():
     time.sleep(8)
 
 print(adb('install', '-g', 'apk/' + os.listdir('apk')[0]))
-adb('shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1')
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+time.sleep(60)
+adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS')
 adb('push', 'tools/screenshots/sample.jpg', '/sdcard/Pictures/sample.jpg')
 print(adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', 'file:///sdcard/Pictures/sample.jpg'))
 time.sleep(5)
