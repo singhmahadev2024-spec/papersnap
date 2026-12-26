@@ -1,0 +1,1 @@
+Targets Android 17 and supports older Android versions.

@@ -6,7 +6,7 @@ PaperSnap is a modified version of [MakeACopy](https://github.com/egdels/makeaco
 
 ## Build
 
-Requirements: JDK 21, Android SDK and NDK (Android 10 / API 29 or later on the device).
+Requirements: JDK 21, Android SDK and NDK (Android 7.0 / API 24 or later on the device).
 
 ```
 git submodule update --init

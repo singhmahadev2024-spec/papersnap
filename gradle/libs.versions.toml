@@ -1,6 +1,6 @@
 [versions]
 
-agp = "8.12.0"
+agp = "9.1.1"
 hamcrest = "3.0"
 junit = "4.13.2"
 # AndroidX Test ext:junit version (aligned with AndroidX Test 1.7.x line)
@@ -32,9 +32,9 @@ awaitility = "4.3.0"
 
 accessibilityTestFramework = "4.1.1"
 spotless = "7.2.1"
-errorprone = "4.1.0"
+errorprone = "4.4.0"
 errorproneCore = "2.31.0"
-hilt = "2.56.2"
+hilt = "2.59.2"
 licenseReport = "2.9"
 
 [libraries]

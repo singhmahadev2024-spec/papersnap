@@ -120,7 +120,7 @@ for ABI in $ABIS; do
   run "$CMAKE_BIN" -S "$SRC_ROOT/bridge" -B "$ABI_BUILD_DIR" "${GENERATOR_ARGS[@]}" \
     -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_FILE" \
     -DANDROID_ABI="$ABI" \
-    -DANDROID_PLATFORM=android-29 \
+    -DANDROID_PLATFORM=android-24 \
     -DANDROID_STL=c++_static \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_FLAGS="$C_FLAGS" \
