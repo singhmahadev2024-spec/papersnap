@@ -486,6 +486,9 @@ public class TrapezoidSelectionView extends View {
   private final float magnifierZoom = 2.5f; // 2.0..4.0
   private int magnifierSizePx = 0;
   private boolean isDraggingWithMagnifier = false;
+  // Finger position for the loupe this view draws itself where Android has no Magnifier.Builder
+  private float loupeX;
+  private float loupeY;
 
   // Injected DocQuadRunner (set by hosting Fragment via setter)
   @Setter @Nullable private com.i3mitrakosh.papersnap.ml.docquad.DocQuadRunner docQuadRunner;
@@ -2348,6 +2351,10 @@ public class TrapezoidSelectionView extends View {
       canvas.restoreToCount(viewMatrixSaveCount);
     }
 
+    if (android.os.Build.VERSION.SDK_INT < 29 && isDraggingWithMagnifier) {
+      drawLoupe(canvas);
+    }
+
     // Whatever moved the handles ends up here; a no-op while the rects stay the same
     updateSystemGestureExclusion();
 
@@ -2715,6 +2722,12 @@ public class TrapezoidSelectionView extends View {
         Log.w(TAG, "magnifier.show failed: " + t.getMessage());
       }
       isDraggingWithMagnifier = true;
+    } else if (android.os.Build.VERSION.SDK_INT < 29
+        && magnifierEnabled
+        && magnifierSourceView != null) {
+      loupeX = event.getX();
+      loupeY = event.getY();
+      isDraggingWithMagnifier = true;
     }
     notifyDragStateChanged(true);
     invalidate();
@@ -2819,6 +2832,9 @@ public class TrapezoidSelectionView extends View {
 
     // Use updateCorner to maintain both absolute and relative coordinates
     updateCorner(activeCornerIndex, tx, ty);
+
+    loupeX = event.getX();
+    loupeY = event.getY();
 
     // Update magnifier position if active. Use raw event coordinates so the magnifier
     // shows the on-screen content under the finger; under Pan/Zoom this is what the
@@ -3617,6 +3633,39 @@ public class TrapezoidSelectionView extends View {
   }
 
   // ===== Magnifier helpers (private) =====
+
+  /** Draws the enlarged image above the finger, for Android 7 to 9. */
+  private void drawLoupe(Canvas canvas) {
+    View source = magnifierSourceView;
+    if (source == null) return;
+    float radius = magnifierSizePx / 2f;
+    PointF src = toSourceCoords(loupeX, loupeY);
+    float cx = Math.max(radius, Math.min(getWidth() - radius, loupeX));
+    float cy = loupeY - magnifierSizePx * 0.75f;
+    // Near the top edge the loupe moves below the finger so that it stays visible
+    if (cy < radius) cy = loupeY + magnifierSizePx * 0.75f;
+
+    Path circle = new Path();
+    circle.addCircle(cx, cy, radius, Path.Direction.CW);
+    int save = canvas.save();
+    canvas.clipPath(circle);
+    canvas.drawColor(Color.BLACK);
+    canvas.translate(cx, cy);
+    canvas.scale(magnifierZoom, magnifierZoom);
+    canvas.translate(-src.x, -src.y);
+    source.draw(canvas);
+    canvas.restoreToCount(save);
+
+    Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+    line.setStyle(Paint.Style.STROKE);
+    line.setStrokeWidth(3f);
+    line.setColor(Color.WHITE);
+    canvas.drawCircle(cx, cy, radius, line);
+    float len = radius / 4f;
+    canvas.drawLine(cx - len, cy, cx + len, cy, line);
+    canvas.drawLine(cx, cy - len, cx, cy + len, line);
+  }
+
   private void ensureMagnifier() {
     if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier == null && magnifierSourceView != null && magnifierEnabled) {
       try {

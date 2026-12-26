@@ -38,8 +38,8 @@ android {
         applicationId "com.i3mitrakosh.papersnap"
         minSdk = 24
         targetSdk = 37
-        versionCode 10101
-        versionName "1.1.1"
+        versionCode 10200
+        versionName "1.2.0"
 
         // Use default AndroidX test runner
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
