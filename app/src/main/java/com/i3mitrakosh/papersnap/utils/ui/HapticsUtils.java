@@ -71,21 +71,21 @@ public final class HapticsUtils {
             (android.os.VibratorManager) ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
         if (vm == null) return;
         android.os.Vibrator vib = vm.getDefaultVibrator();
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
+        vib.vibrate(
+            android.os.VibrationEffect.createOneShot(
+                d, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+        return;
+      }
+      // Class-based lookup to avoid deprecation
+      android.os.Vibrator vib = ctx.getSystemService(android.os.Vibrator.class);
+      if (vib == null) return;
+      if (Build.VERSION.SDK_INT >= 26) {
         vib.vibrate(
             android.os.VibrationEffect.createOneShot(
                 d, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
       } else {
         vib.vibrate(d);
       }
-        return;
-      }
-      // Class-based lookup to avoid deprecation
-      android.os.Vibrator vib = ctx.getSystemService(android.os.Vibrator.class);
-      if (vib == null) return;
-      android.os.VibrationEffect effect =
-          android.os.VibrationEffect.createOneShot(d, android.os.VibrationEffect.DEFAULT_AMPLITUDE);
-      vib.vibrate(effect);
     } catch (Exception e) {
       Log.w("HapticsUtils", "Vibration failed", e);
     }
