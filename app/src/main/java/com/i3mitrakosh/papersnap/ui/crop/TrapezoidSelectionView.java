@@ -825,7 +825,9 @@ public class TrapezoidSelectionView extends View {
         }
       }
       if (rects.equals(lastExclusionRects)) return;
-      setSystemGestureExclusionRects(rects);
+      if (android.os.Build.VERSION.SDK_INT >= 29) {
+        setSystemGestureExclusionRects(rects);
+      }
       lastExclusionRects = rects;
       if (debugLogsEnabled) {
         Log.d(TAG, "updateSystemGestureExclusion applied rects=" + rects);
@@ -2044,7 +2046,7 @@ public class TrapezoidSelectionView extends View {
   protected void onSizeChanged(int w, int h, int oldw, int oldh) {
     super.onSizeChanged(w, h, oldw, oldh);
     // Invalidate magnifier on size/orientation change (rebuild lazily on next drag)
-    if (magnifier != null) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null) {
       try {
         magnifier.dismiss();
       } catch (Throwable ignore) {
@@ -2165,7 +2167,7 @@ public class TrapezoidSelectionView extends View {
       cornerTask = null;
     }
     requestedInitSeq++;
-    if (magnifier != null) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null) {
       try {
         magnifier.dismiss();
       } catch (Throwable ignore) {
@@ -2601,7 +2603,7 @@ public class TrapezoidSelectionView extends View {
       lastPanRawX = Float.NaN;
       lastPanRawY = Float.NaN;
       isDraggingWithMagnifier = false;
-      if (magnifier != null) {
+      if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null) {
         try {
           magnifier.dismiss();
         } catch (Throwable ignore) {
@@ -2705,7 +2707,7 @@ public class TrapezoidSelectionView extends View {
     // pre-viewMatrix space, while the source view is currently rendered with
     // viewMatrix · baseFitMatrix, so its visible content matches the raw screen position.
     ensureMagnifier();
-    if (magnifier != null) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null) {
       PointF src = toSourceCoords(event.getX(), event.getY());
       try {
         magnifier.show(src.x, src.y);
@@ -2822,7 +2824,7 @@ public class TrapezoidSelectionView extends View {
     // shows the on-screen content under the finger; under Pan/Zoom this is what the
     // source view actually renders (viewMatrix · baseFitMatrix), whereas tx/ty are in
     // the unscaled pre-viewMatrix local frame and would yield the wrong source area.
-    if (isDraggingWithMagnifier && magnifier != null) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && isDraggingWithMagnifier && magnifier != null) {
       PointF src = toSourceCoords(event.getX(), event.getY());
       try {
         magnifier.show(src.x, src.y);
@@ -2966,7 +2968,7 @@ public class TrapezoidSelectionView extends View {
               + ")");
     }
     // Dismiss magnifier if shown
-    if (magnifier != null && isDraggingWithMagnifier) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null && isDraggingWithMagnifier) {
       try {
         magnifier.dismiss();
       } catch (Throwable t) {
@@ -3604,7 +3606,7 @@ public class TrapezoidSelectionView extends View {
       this.overlayToSource = null;
     }
     // Rebuild magnifier lazily on next drag
-    if (magnifier != null) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier != null) {
       try {
         magnifier.dismiss();
       } catch (Throwable ignore) {
@@ -3616,7 +3618,7 @@ public class TrapezoidSelectionView extends View {
 
   // ===== Magnifier helpers (private) =====
   private void ensureMagnifier() {
-    if (magnifier == null && magnifierSourceView != null && magnifierEnabled) {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && magnifier == null && magnifierSourceView != null && magnifierEnabled) {
       try {
         Magnifier.Builder builder =
             new Magnifier.Builder(magnifierSourceView)

@@ -135,7 +135,7 @@ public class FocusRingView extends View {
   }
 
   private void fadeOut() {
-    if (ValueAnimator.areAnimatorsEnabled()) {
+    if (android.os.Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()) {
       animate().alpha(0f).setStartDelay(0).setDuration(300).withEndAction(this::hide).start();
     } else {
       hide();

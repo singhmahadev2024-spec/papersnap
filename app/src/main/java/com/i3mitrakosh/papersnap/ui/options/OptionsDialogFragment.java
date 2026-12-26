@@ -341,7 +341,7 @@ public class OptionsDialogFragment extends DialogFragment {
       android.content.pm.PackageManager pm = ctx.getPackageManager();
       android.content.pm.PackageInfo pi = pm.getPackageInfo(ctx.getPackageName(), 0);
       versionName = pi.versionName;
-      versionCode = pi.getLongVersionCode();
+      versionCode = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi);
     } catch (Exception e) {
       versionName = "unknown";
       versionCode = -1L;

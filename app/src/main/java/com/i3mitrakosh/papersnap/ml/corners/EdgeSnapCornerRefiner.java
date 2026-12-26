@@ -157,7 +157,7 @@ public final class EdgeSnapCornerRefiner {
       int workW = Math.max(2, (int) Math.round(srcW * scale));
       int workH = Math.max(2, (int) Math.round(srcH * scale));
       Bitmap work = scale < 1.0 ? Bitmap.createScaledBitmap(src, workW, workH, true) : src;
-      if (work.getConfig() == Bitmap.Config.HARDWARE) {
+      if (android.os.Build.VERSION.SDK_INT >= 26 && work.getConfig() == Bitmap.Config.HARDWARE) {
         Bitmap soft = work.copy(Bitmap.Config.ARGB_8888, false);
         if (work != src) work.recycle();
         work = soft;

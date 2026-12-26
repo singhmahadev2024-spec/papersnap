@@ -1044,8 +1044,10 @@ public class CameraFragment extends Fragment implements SensorEventListener {
       cExt.setCaptureRequestOption(
           android.hardware.camera2.CaptureRequest.SHADING_MODE,
           android.hardware.camera2.CaptureRequest.SHADING_MODE_HIGH_QUALITY);
-      cExt.setCaptureRequestOption(
+      if (android.os.Build.VERSION.SDK_INT >= 26) {
+        cExt.setCaptureRequestOption(
           android.hardware.camera2.CaptureRequest.CONTROL_ENABLE_ZSL, false);
+      }
     } else {
       Log.i(
           TAG,
@@ -2518,7 +2520,7 @@ public class CameraFragment extends Fragment implements SensorEventListener {
         android.content.pm.PackageInfo pi =
             ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
         versionName = pi.versionName;
-        versionCode = pi.getLongVersionCode();
+        versionCode = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pi);
       } catch (Exception ignore) {
         // Best-effort; the log line is diagnostic only
       }

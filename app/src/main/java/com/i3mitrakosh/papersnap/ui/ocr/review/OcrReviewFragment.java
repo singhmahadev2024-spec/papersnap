@@ -1987,7 +1987,7 @@ public class OcrReviewFragment extends Fragment {
    */
   private void handleSaveAction() {
     // A text edit still waiting for its write-back belongs to what is saved
-    if (editorHandler.hasCallbacks(applyEditorRunnable)) {
+    if (android.os.Build.VERSION.SDK_INT < 29 || editorHandler.hasCallbacks(applyEditorRunnable)) {
       editorHandler.removeCallbacks(applyEditorRunnable);
       applyEditorTextToDoc();
     }

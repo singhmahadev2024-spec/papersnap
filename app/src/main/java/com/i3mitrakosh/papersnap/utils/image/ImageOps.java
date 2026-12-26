@@ -156,7 +156,7 @@ public final class ImageOps {
    */
   private static Bitmap renderMesh(Bitmap src, float[] gx, float[] gy, int g, int outW, int outH) {
     Bitmap readable =
-        src.getConfig() == Bitmap.Config.HARDWARE ? src.copy(Bitmap.Config.ARGB_8888, false) : src;
+        android.os.Build.VERSION.SDK_INT >= 26 && src.getConfig() == Bitmap.Config.HARDWARE ? src.copy(Bitmap.Config.ARGB_8888, false) : src;
     int n = DEWARP_MESH_SIZE;
     float[] verts = new float[2 * n * n];
     float[] texs = new float[2 * n * n];
@@ -545,7 +545,7 @@ public final class ImageOps {
     int h = bitmap.getHeight();
     int[] px = new int[w * h];
     Bitmap readable = bitmap;
-    if (bitmap.getConfig() == Bitmap.Config.HARDWARE) {
+    if (android.os.Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
       readable = bitmap.copy(Bitmap.Config.ARGB_8888, false);
     }
     readable.getPixels(px, 0, w, 0, 0, w, h);
