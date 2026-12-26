@@ -131,12 +131,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "Release v$VERSION already exists"; exit 0
+            echo "Release v$VERSION already exists"; echo "ALREADY_RELEASED=true" >> "$GITHUB_ENV"; exit 0
           fi
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --latest \
             --title "PaperSnap v$VERSION" \
             --notes "Offline document scanner with OCR for Android 7.0 and later. One APK for all phones and processor types. It updates v1.1.1; uninstall older test builds first."
       - name: Publish package
+        if: env.ALREADY_RELEASED != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
