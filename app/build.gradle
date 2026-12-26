@@ -197,6 +197,8 @@ if (cornerEvalDir != null) {
     }
 }
 dependencies {
+    // Needed to compile against CameraX in release builds
+    implementation "androidx.concurrent:concurrent-futures:1.2.0"
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs_nio:2.1.5"
 
     implementation libs.appcompat
